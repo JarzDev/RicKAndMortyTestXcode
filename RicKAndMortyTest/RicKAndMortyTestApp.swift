@@ -9,9 +9,17 @@ import SwiftUI
 
 @main
 struct RicKAndMortyTestApp: App {
+    @State private var showIntro = true
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if showIntro {
+                IntroView(showIntro: $showIntro)
+                    .preferredColorScheme(.dark)
+            } else {
+                CharacterListView()
+                    .preferredColorScheme(.dark)
+            }
         }
     }
 }

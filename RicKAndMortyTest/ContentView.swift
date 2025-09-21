@@ -7,18 +7,22 @@
 
 import SwiftUI
 
+// MARK: - Content View (Alternative Main View)
 struct ContentView: View {
+    @State private var showIntro = true
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        if showIntro {
+            IntroView(showIntro: $showIntro)
+        } else {
+            CharacterListView()
         }
-        .padding()
     }
 }
 
-#Preview {
-    ContentView()
+// MARK: - Preview
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
 }
